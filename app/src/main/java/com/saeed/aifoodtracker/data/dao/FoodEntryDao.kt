@@ -15,8 +15,8 @@ interface FoodEntryDao {
     @Delete
     suspend fun delete(entry: FoodEntry)
 
-    @Query("SELECT * FROM food_entries WHERE date = :date ORDER BY id DESC")
-    fun getEntriesByDate(date: Long): Flow<List<FoodEntry>>
+    @Query("SELECT * FROM food_entries WHERE date >= :start AND date < :endExclusive ORDER BY date DESC, id DESC")
+    fun getEntriesBetween(start: Long, endExclusive: Long): Flow<List<FoodEntry>>
 
     @Query("SELECT * FROM food_entries ORDER BY date DESC, id DESC")
     fun getAllEntries(): Flow<List<FoodEntry>>

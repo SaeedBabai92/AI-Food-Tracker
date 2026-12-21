@@ -18,7 +18,8 @@ fun ChatScreen(
     val messages by chatViewModel.messages.collectAsState()
     var input by remember { mutableStateOf("") }
 
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(16.dp)) {
+        Text("Kirjoita ”makrot” nähdäksesi päivän yhteenvedon.")
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             reverseLayout = true
@@ -30,7 +31,7 @@ fun ChatScreen(
                     horizontalArrangement = if (msg.sender == Sender.USER) Arrangement.End else Arrangement.Start
                 ) {
                     Text(
-                        text = "${if (msg.sender == Sender.USER) "Sinä" else "AI"}: ${msg.content}",
+                        text = "${if (msg.sender == Sender.USER) "Sinä" else "Sovellus"}: ${msg.content}",
                         modifier = Modifier.padding(4.dp)
                     )
                 }
