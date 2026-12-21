@@ -7,6 +7,6 @@ data class ChatMessage(
 )
 
 enum class Sender {
-    USER, AI
+    USER, APP
 }
 

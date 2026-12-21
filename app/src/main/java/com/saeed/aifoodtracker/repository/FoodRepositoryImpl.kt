@@ -17,7 +17,11 @@ class FoodRepositoryImpl @Inject constructor(
     override suspend fun insertFoodEntry(entry: FoodEntry) = foodEntryDao.insert(entry)
     override suspend fun updateFoodEntry(entry: FoodEntry) = foodEntryDao.update(entry)
     override suspend fun deleteFoodEntry(entry: FoodEntry) = foodEntryDao.delete(entry)
-    override fun getEntriesByDate(date: Long): Flow<List<FoodEntry>> = foodEntryDao.getEntriesByDate(date)
+    override fun getEntriesByDate(date: Long): Flow<List<FoodEntry>> {
+        val day = localDay(date)
+        return foodEntryDao.getEntriesBetween(day.start, day.endExclusive)
+    }
+
     override fun getAllEntries(): Flow<List<FoodEntry>> = foodEntryDao.getAllEntries()
 
     // FoodCatalog
